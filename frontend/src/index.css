@@ -1607,6 +1607,8 @@ th {
 
   .bank-card-visual {
     max-width: 520px;
+    width: 100%;
+    margin: 0 auto;
   }
 }
 
@@ -1900,6 +1902,11 @@ th {
 
   .action-grid {
     grid-template-columns: 1fr;
+  }
+
+  .action-tile {
+    flex-direction: row;
+    align-items: center;
   }
 }
 
