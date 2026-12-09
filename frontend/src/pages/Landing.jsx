@@ -208,6 +208,11 @@ export default function Landing() {
 
       {/* ---------- Security ---------- */}
       <section className="landing-section" id="security">
+        <div className="section-head">
+          <div className="section-eyebrow">Secure &amp; Reliable Banking</div>
+          <h2>Bank-grade security in every request</h2>
+          <p>Your money and data stay protected at every layer of the application.</p>
+        </div>
         <div className="security-band">
           <div className="security-item">
             <div className="security-icon"><LockIcon /></div>
@@ -265,6 +270,7 @@ export default function Landing() {
             <Link to="/register">Create Account</Link>
             <a href="#features">Features</a>
             <a href="#security">Security</a>
+            <a href="#why">Why Bank210</a>
           </div>
 
           <div>
