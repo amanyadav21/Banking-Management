@@ -122,7 +122,7 @@ export default function Dashboard() {
     <div>
       <div className="hero">
         <div className="hero-inner">
-          <div>
+          <div className="hero-copy-block">
             <div className="hero-eyebrow">Bank210 &bull; Secure Banking</div>
             <h1 className="hero-title">Welcome to Your Dashboard</h1>
             <p className="hero-sub">

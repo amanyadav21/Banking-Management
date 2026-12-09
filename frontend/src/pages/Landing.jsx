@@ -14,22 +14,22 @@ const features = [
   {
     icon: <WalletIcon />,
     title: 'Account Management',
-    text: 'Open saving or current accounts, view balances and manage every customer account from one clean dashboard.',
+    text: 'Open and manage savings or current accounts from one clean dashboard.',
   },
   {
     icon: <TransferIcon />,
     title: 'Fast Money Transfers',
-    text: 'Move money between accounts in seconds with built-in balance checks and safe transaction handling.',
+    text: 'Move money between accounts in seconds with built-in balance checks.',
   },
   {
     icon: <ListIcon />,
     title: 'Transaction History',
-    text: 'Every deposit, withdrawal and transfer is recorded with the balance after each transaction.',
+    text: 'Every deposit, withdrawal and transfer recorded with the balance after it.',
   },
   {
     icon: <ShieldIcon />,
     title: 'Secure by Design',
-    text: 'JWT-based login, BCrypt-hashed passwords and protected APIs keep your banking data safe.',
+    text: 'JWT login, BCrypt-hashed passwords and protected APIs keep data safe.',
   },
 ];
 

@@ -42,9 +42,11 @@ export default function App() {
           <Route path="/account-details" element={<ProtectedRoute><AccountDetails /></ProtectedRoute>} />
           <Route path="/money-action" element={<ProtectedRoute><MoneyAction /></ProtectedRoute>} />
         </Routes>
-        <footer className="footer">
-          &copy; 2026 Bank210. Banking Management System.
-        </footer>
+        {!hideSidebar && (
+          <footer className="footer">
+            &copy; 2026 Bank210. Banking Management System.
+          </footer>
+        )}
       </main>
     </div>
   );

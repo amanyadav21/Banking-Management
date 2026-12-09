@@ -260,6 +260,10 @@ a {
   font-size: 24px;
   font-weight: 800;
   color: var(--maroon-dark);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.4px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
 }
 
 /* ---------- Forms ---------- */
@@ -720,7 +724,13 @@ tr:last-child td {
   flex-wrap: wrap;
 }
 
+.hero-copy-block {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
 .hero-stat {
+  flex-shrink: 0;
   min-width: 230px;
   background: rgba(255, 255, 255, 0.12);
   border: 1px solid rgba(232, 179, 61, 0.55);
@@ -1502,9 +1512,7 @@ th {
   font-size: 14px;
   font-weight: 700;
   color: var(--ink);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 
 .row-sub {
@@ -1751,9 +1759,10 @@ th {
 
 .action-tile {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 16px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 18px;
   border: 1px solid var(--border);
   border-radius: 14px;
   background: #fffafa;
@@ -1867,6 +1876,22 @@ th {
 }
 
 /* ---------- Responsive ---------- */
+
+@media (max-width: 1400px) {
+  .stat-value {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .stat-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stat-value {
+    font-size: 24px;
+  }
+}
 
 @media (max-width: 900px) {
   .stat-grid {
