@@ -15,11 +15,11 @@ export default function Register() {
     setError('');
 
     if (form.password.length < 6) {
-      setError('Password kam se kam 6 character ka hona chahiye.');
+      setError('Password must be at least 6 characters long.');
       return;
     }
     if (form.password !== form.confirmPassword) {
-      setError('Password aur Confirm Password match nahi ho rahe.');
+      setError('Password and Confirm Password do not match.');
       return;
     }
 
@@ -30,20 +30,25 @@ export default function Register() {
         email: form.email.trim(),
         password: form.password,
       });
-      // Register ke saath token milta hai, seedha login ho jata hai
       saveAuthSession(res.data);
       navigate('/');
     } catch (err) {
-      setError(getErrorMessage(err, 'Register nahi ho paya. Dobara try karo.'));
+      setError(getErrorMessage(err, 'Registration failed. Please try again.'));
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div style={{ maxWidth: 480, margin: '40px auto' }}>
-      <h1 className="page-title">Register</h1>
-      <p className="page-sub">Naya account banao — email aur password se.</p>
+    <div className="auth-page">
+      <div className="auth-brand">
+        <div className="logo-mark auth-mark">B</div>
+        <div className="auth-name">Bank210</div>
+        <p className="auth-tag">Banking Management System</p>
+      </div>
+
+      <h1 className="page-title" style={{ textAlign: 'center' }}>Register</h1>
+      <p className="page-sub" style={{ textAlign: 'center' }}>Create your account with email and password.</p>
 
       {error && <div className="alert-error">{error}</div>}
 
@@ -55,7 +60,7 @@ export default function Register() {
               name="name"
               value={form.name}
               onChange={handleChange}
-              placeholder="Apna naam"
+              placeholder="Enter your full name"
               required
             />
           </div>
@@ -79,7 +84,7 @@ export default function Register() {
               type="password"
               value={form.password}
               onChange={handleChange}
-              placeholder="Kam se kam 6 character"
+              placeholder="Minimum 6 characters"
               required
             />
           </div>
@@ -91,20 +96,20 @@ export default function Register() {
               type="password"
               value={form.confirmPassword}
               onChange={handleChange}
-              placeholder="Password dobara likho"
+              placeholder="Re-enter your password"
               required
             />
           </div>
 
           <div className="btn-row">
-            <button type="submit" className="btn btn-primary" disabled={loading}>
-              {loading ? 'Register ho raha hai...' : 'Register'}
+            <button type="submit" className="btn btn-primary" style={{ width: '100%' }} disabled={loading}>
+              {loading ? 'Creating account...' : 'Register'}
             </button>
           </div>
         </form>
 
-        <p style={{ marginTop: 18, fontSize: 14, color: '#63798e' }}>
-          Pehle se account hai? <Link to="/login" style={{ color: '#0e9f8a', fontWeight: 600 }}>Login karo</Link>
+        <p style={{ marginTop: 18, fontSize: 14, color: '#74616c', textAlign: 'center' }}>
+          Already have an account? <Link to="/login" className="auth-link">Login</Link>
         </p>
       </div>
     </div>

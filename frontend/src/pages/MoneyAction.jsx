@@ -31,7 +31,7 @@ export default function MoneyAction() {
       });
       setMessage({
         type: 'success',
-        text: `Deposit ho gaya! ${res.data.accountNumber} ka naya balance: ${money(res.data.balance)}`,
+        text: `Deposit successful! New balance for ${res.data.accountNumber}: ${money(res.data.balance)}`,
       });
       setDepositForm({ accountNumber: depositForm.accountNumber, amount: '', description: '' });
     } catch (err) {
@@ -53,7 +53,7 @@ export default function MoneyAction() {
       });
       setMessage({
         type: 'success',
-        text: `Withdraw ho gaya! ${res.data.accountNumber} ka naya balance: ${money(res.data.balance)}`,
+        text: `Withdrawal successful! New balance for ${res.data.accountNumber}: ${money(res.data.balance)}`,
       });
       setWithdrawForm({ accountNumber: withdrawForm.accountNumber, amount: '', description: '' });
     } catch (err) {
@@ -76,7 +76,7 @@ export default function MoneyAction() {
       });
       setMessage({
         type: 'success',
-        text: `Transfer ho gaya! ${res.data.accountNumber} se ${money(transferForm.amount)} bhej diya. Naya balance: ${money(res.data.balance)}`,
+        text: `Transfer successful! ${money(transferForm.amount)} sent from ${res.data.accountNumber}. New balance: ${money(res.data.balance)}`,
       });
       setTransferForm({ ...transferForm, amount: '', description: '' });
     } catch (err) {
@@ -105,7 +105,7 @@ export default function MoneyAction() {
   return (
     <div>
       <h1 className="page-title">Deposit / Withdraw / Transfer</h1>
-      <p className="page-sub">Paisa jama karo, nikalo, ya ek account se dusre me bhejo.</p>
+      <p className="page-sub">Deposit, withdraw, or transfer money between accounts.</p>
 
       {message && (
         <div className={message.type === 'success' ? 'alert-success' : 'alert-error'}>
@@ -146,13 +146,13 @@ export default function MoneyAction() {
                   name="description"
                   value={depositForm.description}
                   onChange={update(setDepositForm)}
-                  placeholder="jaise: Salary aayi"
+                  placeholder="e.g. Salary credit"
                 />
               </div>
             </div>
             <div className="btn-row">
               <button type="submit" className="btn btn-primary" disabled={loading}>
-                {loading ? 'Please wait...' : 'Deposit Karo'}
+                {loading ? 'Please wait...' : 'Deposit'}
               </button>
             </div>
           </form>
@@ -180,19 +180,19 @@ export default function MoneyAction() {
                   name="description"
                   value={withdrawForm.description}
                   onChange={update(setWithdrawForm)}
-                  placeholder="jaise: ATM se nikala"
+                  placeholder="e.g. ATM withdrawal"
                 />
               </div>
             </div>
             <div className="btn-row">
               <button type="submit" className="btn btn-primary" disabled={loading}>
-                {loading ? 'Please wait...' : 'Withdraw Karo'}
+                {loading ? 'Please wait...' : 'Withdraw'}
               </button>
             </div>
           </form>
           <div className="alert-info" style={{ marginBottom: 0, marginTop: 16 }}>
-            Note: Balance se zyada paisa manga to backend rok dega — "Insufficient Balance" wala message
-            interview me zaroor dikhana.
+            Note: Withdrawals cannot exceed the available balance. Enter an amount higher than the
+            balance to see the &quot;Insufficient Balance&quot; validation in action.
           </div>
         </div>
       )}
@@ -202,7 +202,7 @@ export default function MoneyAction() {
           <form onSubmit={handleTransfer}>
             <div className="form-grid">
               <div className="field">
-                <label>From Account Number (kis ka paisa)</label>
+                <label>From Account Number</label>
                 <input
                   name="fromAccountNumber"
                   value={transferForm.fromAccountNumber}
@@ -212,7 +212,7 @@ export default function MoneyAction() {
                 />
               </div>
               <div className="field">
-                <label>To Account Number (kisko bhejna hai)</label>
+                <label>To Account Number</label>
                 <input
                   name="toAccountNumber"
                   value={transferForm.toAccountNumber}
@@ -228,13 +228,13 @@ export default function MoneyAction() {
                   name="description"
                   value={transferForm.description}
                   onChange={update(setTransferForm)}
-                  placeholder="jaise: Dosto ko bheja"
+                  placeholder="e.g. Payment to a friend"
                 />
               </div>
             </div>
             <div className="btn-row">
               <button type="submit" className="btn btn-primary" disabled={loading}>
-                {loading ? 'Please wait...' : 'Transfer Karo'}
+                {loading ? 'Please wait...' : 'Transfer'}
               </button>
             </div>
           </form>

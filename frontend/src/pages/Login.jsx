@@ -22,16 +22,22 @@ export default function Login() {
       saveAuthSession(res.data);
       navigate('/');
     } catch (err) {
-      setError(getErrorMessage(err, 'Login nahi ho paya. Email/password sahi daalo.'));
+      setError(getErrorMessage(err, 'Login failed. Please check your email and password.'));
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div style={{ maxWidth: 480, margin: '40px auto' }}>
-      <h1 className="page-title">Login</h1>
-      <p className="page-sub">Apne email aur password se login karo.</p>
+    <div className="auth-page">
+      <div className="auth-brand">
+        <div className="logo-mark auth-mark">B</div>
+        <div className="auth-name">Bank210</div>
+        <p className="auth-tag">Banking Management System</p>
+      </div>
+
+      <h1 className="page-title" style={{ textAlign: 'center' }}>Login</h1>
+      <p className="page-sub" style={{ textAlign: 'center' }}>Sign in with your email and password.</p>
 
       {error && <div className="alert-error">{error}</div>}
 
@@ -56,20 +62,20 @@ export default function Login() {
               type="password"
               value={form.password}
               onChange={handleChange}
-              placeholder="Apna password"
+              placeholder="Enter your password"
               required
             />
           </div>
 
           <div className="btn-row">
-            <button type="submit" className="btn btn-primary" disabled={loading}>
-              {loading ? 'Login ho raha hai...' : 'Login'}
+            <button type="submit" className="btn btn-primary" style={{ width: '100%' }} disabled={loading}>
+              {loading ? 'Signing in...' : 'Login'}
             </button>
           </div>
         </form>
 
-        <p style={{ marginTop: 18, fontSize: 14, color: '#63798e' }}>
-          Account nahi hai? <Link to="/register" style={{ color: '#0e9f8a', fontWeight: 600 }}>Register karo</Link>
+        <p style={{ marginTop: 18, fontSize: 14, color: '#74616c', textAlign: 'center' }}>
+          Don&apos;t have an account? <Link to="/register" className="auth-link">Register</Link>
         </p>
       </div>
     </div>

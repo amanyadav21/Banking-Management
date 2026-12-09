@@ -12,7 +12,7 @@ export default function AccountDetails() {
 
   const findAccount = useCallback(async (number) => {
     if (!number.trim()) {
-      setError('Pehle account number daalo.');
+      setError('Please enter an account number.');
       return;
     }
     setLoading(true);
@@ -28,13 +28,12 @@ export default function AccountDetails() {
       setAccount(accRes.data);
       setHistory(historyRes.data);
     } catch (err) {
-      setError(getErrorMessage(err, 'Account nahi mila. Sahi account number daalo.'));
+      setError(getErrorMessage(err, 'Account not found. Please check the account number.'));
     } finally {
       setLoading(false);
     }
   }, []);
 
-  // All Accounts page se "View" par aaye to auto-load ho jaye
   useEffect(() => {
     const fromParam = searchParams.get('accountNumber');
     if (fromParam) {
@@ -56,7 +55,7 @@ export default function AccountDetails() {
   return (
     <div>
       <h1 className="page-title">Account Details</h1>
-      <p className="page-sub">Account number daalo — balance aur poori transaction history dikhegi.</p>
+      <p className="page-sub">Enter an account number to view the balance and complete transaction history.</p>
 
       {error && <div className="alert-error">{error}</div>}
 
@@ -66,10 +65,10 @@ export default function AccountDetails() {
             <input
               value={accountNumber}
               onChange={(e) => setAccountNumber(e.target.value)}
-              placeholder="Account number likho, jaise ACC1234567890"
+              placeholder="Enter account number, e.g. ACC1234567890"
             />
             <button type="submit" className="btn btn-primary" disabled={loading}>
-              {loading ? 'Search ho raha hai...' : 'Search'}
+              {loading ? 'Searching...' : 'Search'}
             </button>
           </div>
         </form>
@@ -110,9 +109,9 @@ export default function AccountDetails() {
           </div>
 
           <div className="card">
-            <h2 style={{ marginBottom: 14, color: '#0f2a44' }}>Transaction History</h2>
+            <h2 className="section-title">Transaction History</h2>
             {history.length === 0 ? (
-              <p className="empty-text">Is account me abhi koi transaction nahi hui hai.</p>
+              <p className="empty-text">No transactions yet for this account.</p>
             ) : (
               <div className="table-wrap">
                 <table>

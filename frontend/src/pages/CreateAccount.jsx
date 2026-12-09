@@ -40,7 +40,7 @@ export default function CreateAccount() {
         initialDeposit: '',
       });
     } catch (err) {
-      setError(getErrorMessage(err, 'Account nahi ban paya. Backend chal raha hai ya nahi, check karo.'));
+      setError(getErrorMessage(err, 'Could not create the account. Please try again.'));
     } finally {
       setLoading(false);
     }
@@ -49,17 +49,17 @@ export default function CreateAccount() {
   return (
     <div>
       <h1 className="page-title">Create Account</h1>
-      <p className="page-sub">Naya bank account kholo. Account number system khud banayega.</p>
+      <p className="page-sub">Open a new bank account. The account number is generated automatically.</p>
 
       {error && <div className="alert-error">{error}</div>}
 
       {created && (
         <div className="alert-success">
-          Account ban gaya! Iska account number note kar lo — isi se saara kaam hoga:
+          Account created successfully! Please note your account number:
           <br />
           <span className="new-account-number">{created.accountNumber}</span>
           <br />
-          Naam: {created.customerName} | Balance: Rs. {Number(created.balance).toLocaleString('en-IN')}
+          Name: {created.customerName} | Balance: Rs. {Number(created.balance).toLocaleString('en-IN')}
         </div>
       )}
 
@@ -72,7 +72,7 @@ export default function CreateAccount() {
                 name="customerName"
                 value={form.customerName}
                 onChange={handleChange}
-                placeholder="Apna naam likho"
+                placeholder="Enter full name"
                 required
               />
             </div>
@@ -95,7 +95,7 @@ export default function CreateAccount() {
                 name="phone"
                 value={form.phone}
                 onChange={handleChange}
-                placeholder="10 digit mobile number"
+                placeholder="Enter 10-digit mobile number"
                 maxLength="10"
                 required
               />
@@ -126,7 +126,7 @@ export default function CreateAccount() {
 
           <div className="btn-row">
             <button type="submit" className="btn btn-primary" disabled={loading}>
-              {loading ? 'Account ban raha hai...' : 'Create Account'}
+              {loading ? 'Creating account...' : 'Create Account'}
             </button>
           </div>
         </form>

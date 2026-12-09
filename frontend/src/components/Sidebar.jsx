@@ -23,8 +23,8 @@ export default function Sidebar() {
       <div className="logo-box">
         <div className="logo-mark">B</div>
         <div>
-          <div className="logo-title">Banking</div>
-          <div className="logo-sub">Management System</div>
+          <div className="logo-title">Bank210</div>
+          <div className="logo-sub">Banking Management</div>
         </div>
       </div>
 

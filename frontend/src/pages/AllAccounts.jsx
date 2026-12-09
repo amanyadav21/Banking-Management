@@ -21,14 +21,16 @@ export default function AllAccounts() {
   }, []);
 
   const handleDelete = async (accountNumber, name) => {
-    const ok = window.confirm(`Pakka delete karna hai?\n${name} (${accountNumber})\nIs account ki saari history bhi delete ho jayegi.`);
+    const ok = window.confirm(
+      `Are you sure you want to delete this account?\n${name} (${accountNumber})\nAll transaction history of this account will also be deleted.`
+    );
     if (!ok) return;
 
     try {
       await deleteAccount(accountNumber);
       loadAccounts();
     } catch (err) {
-      setError(getErrorMessage(err, 'Delete nahi ho paya.'));
+      setError(getErrorMessage(err, 'Could not delete the account.'));
     }
   };
 
@@ -40,13 +42,13 @@ export default function AllAccounts() {
   return (
     <div>
       <h1 className="page-title">All Accounts</h1>
-      <p className="page-sub">Bank ke saare accounts ek table me.</p>
+      <p className="page-sub">All bank accounts in one table.</p>
 
       {error && <div className="alert-error">{error}</div>}
 
       <div className="search-bar">
         <input
-          placeholder="Naam, account number ya email se search karo..."
+          placeholder="Search by name, account number or email..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
@@ -56,7 +58,7 @@ export default function AllAccounts() {
         {loading ? (
           <p className="empty-text">Loading...</p>
         ) : filtered.length === 0 ? (
-          <p className="empty-text">Koi account nahi mila. Pehle Create Account page se account banao.</p>
+          <p className="empty-text">No accounts found. Create your first account from the Create Account page.</p>
         ) : (
           <div className="table-wrap">
             <table>

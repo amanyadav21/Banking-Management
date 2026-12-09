@@ -14,7 +14,7 @@ export default function Dashboard() {
         setError(
           getErrorMessage(
             err,
-            'Backend nahi chal raha. pehle backend chala lo (mvn spring-boot:run), phir page refresh karo.'
+            'Could not connect to the server. Please make sure the backend is running, then refresh the page.'
           )
         )
       )
@@ -30,8 +30,13 @@ export default function Dashboard() {
 
   return (
     <div>
-      <h1 className="page-title">Dashboard</h1>
-      <p className="page-sub">Bank ka saara hisab ek nazar me.</p>
+      <div className="hero">
+        <div className="hero-eyebrow">Bank210 &bull; Secure Banking</div>
+        <h1 className="hero-title">Welcome to Your Dashboard</h1>
+        <p className="hero-sub">
+          Manage accounts, deposits, withdrawals and transfers in one secure place.
+        </p>
+      </div>
 
       {error && <div className="alert-error">{error}</div>}
       {loading && <div className="alert-info">Loading...</div>}
@@ -43,7 +48,7 @@ export default function Dashboard() {
             <div className="stat-value">{stats.totalCustomers}</div>
           </div>
           <div className="stat-card">
-            <div className="stat-label">Total Balance (Sab Accounts)</div>
+            <div className="stat-label">Total Account Balance</div>
             <div className="stat-value">{money(stats.totalBalance)}</div>
           </div>
           <div className="stat-card">
@@ -58,7 +63,7 @@ export default function Dashboard() {
       )}
 
       <div className="card">
-        <h2 style={{ marginBottom: 12, color: '#0f2a44' }}>Quick Actions</h2>
+        <h2 className="section-title">Quick Actions</h2>
         <div className="btn-row" style={{ marginTop: 0 }}>
           <Link to="/create-account" className="btn btn-primary">
             Create New Account
@@ -73,12 +78,12 @@ export default function Dashboard() {
       </div>
 
       <div className="card">
-        <h2 style={{ marginBottom: 8, color: '#0f2a44' }}>Interview Demo Steps</h2>
-        <ol className="demo-steps">
-          <li>Create Account page se ek account banao (initial deposit 5000)</li>
-          <li>Account number note karo, phir Deposit / Withdraw / Transfer page se paisa jama karo</li>
-          <li>Dusra account bana ke Transfer karke dikhao</li>
-          <li>Account Details page me history dikhao — har entry ke saath balance</li>
+        <h2 className="section-title">Getting Started</h2>
+        <ol className="guide-steps">
+          <li>Create an account with an initial deposit</li>
+          <li>Note your account number, then deposit or withdraw funds</li>
+          <li>Create a second account and transfer money to it</li>
+          <li>Open Account Details to view the complete transaction history</li>
         </ol>
       </div>
     </div>
