@@ -31,11 +31,21 @@ export default function Dashboard() {
   return (
     <div>
       <div className="hero">
-        <div className="hero-eyebrow">Bank210 &bull; Secure Banking</div>
-        <h1 className="hero-title">Welcome to Your Dashboard</h1>
-        <p className="hero-sub">
-          Manage accounts, deposits, withdrawals and transfers in one secure place.
-        </p>
+        <div className="hero-inner">
+          <div>
+            <div className="hero-eyebrow">Bank210 &bull; Secure Banking</div>
+            <h1 className="hero-title">Welcome to Your Dashboard</h1>
+            <p className="hero-sub">
+              Manage accounts, deposits, withdrawals and transfers in one secure place.
+            </p>
+          </div>
+          {stats && (
+            <div className="hero-stat">
+              <div className="hero-stat-label">Total Balance</div>
+              <div className="hero-stat-value">{money(stats.totalBalance)}</div>
+            </div>
+          )}
+        </div>
       </div>
 
       {error && <div className="alert-error">{error}</div>}

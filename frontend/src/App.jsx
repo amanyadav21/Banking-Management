@@ -35,7 +35,7 @@ export default function App() {
           <Route path="/money-action" element={<ProtectedRoute><MoneyAction /></ProtectedRoute>} />
         </Routes>
         <footer className="footer">
-          Banking Management System — ReactJS + Spring Boot + MySQL + JWT
+          &copy; 2026 Bank210. Banking Management System.
         </footer>
       </main>
     </div>

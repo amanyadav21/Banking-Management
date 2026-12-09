@@ -42,20 +42,19 @@ export default function Sidebar() {
       </nav>
 
       {user && (
-        <div className="sidebar-note" style={{ marginTop: 0, borderTop: 'none', paddingTop: 0 }}>
-          <div style={{ color: '#fff', fontWeight: 600, fontSize: 13 }}>{user.name}</div>
-          <div style={{ marginBottom: 10 }}>{user.email}</div>
-          <button className="btn btn-secondary" style={{ width: '100%' }} onClick={handleLogout}>
+        <div className="sidebar-user">
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <div className="user-avatar">{user.name?.trim()?.charAt(0)?.toUpperCase() || 'U'}</div>
+            <div className="user-meta">
+              <div className="user-name">{user.name}</div>
+              <div className="user-email">{user.email}</div>
+            </div>
+          </div>
+          <button className="btn btn-secondary" style={{ width: '100%', marginTop: 12 }} onClick={handleLogout}>
             Logout
           </button>
         </div>
       )}
-
-      <div className="sidebar-note">
-        Frontend: ReactJS<br />
-        Backend: Spring Boot<br />
-        Database: MySQL
-      </div>
     </aside>
   );
 }
