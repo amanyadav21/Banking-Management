@@ -48,9 +48,9 @@ export default function Sidebar() {
     <>
       <div className="mobile-bar">
         <div className="brand-lockup">
-          <div className="logo-mark brand-mark">B</div>
+          <div className="logo-mark brand-mark">K</div>
           <div>
-            <div className="brand-name">Bank210</div>
+            <div className="brand-name">Kosha Bank</div>
             <div className="brand-sub">Banking Management</div>
           </div>
         </div>
@@ -70,9 +70,9 @@ export default function Sidebar() {
       <aside className={open ? 'sidebar open' : 'sidebar'}>
         <div className="sidebar-head">
           <div className="logo-box">
-            <div className="logo-mark">B</div>
+            <div className="logo-mark">K</div>
             <div>
-              <div className="logo-title">Bank210</div>
+              <div className="logo-title">Kosha Bank</div>
               <div className="logo-sub">Banking Management</div>
             </div>
           </div>

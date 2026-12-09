@@ -44,7 +44,7 @@ export default function App() {
         </Routes>
         {!hideSidebar && (
           <footer className="footer">
-            &copy; 2026 Bank210. Banking Management System.
+            &copy; 2026 Kosha Bank. Banking Management System.
           </footer>
         )}
       </main>

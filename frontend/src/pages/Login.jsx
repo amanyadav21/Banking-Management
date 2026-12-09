@@ -33,15 +33,15 @@ export default function Login() {
   return (
     <div className="auth-page auth-page-wide">
       <div className="auth-brand">
-        <div className="logo-mark auth-mark">B</div>
-        <div className="auth-name">Bank210</div>
+        <div className="logo-mark auth-mark">K</div>
+        <div className="auth-name">Kosha Bank</div>
         <p className="auth-tag">Banking Management System</p>
       </div>
 
       <div className="auth-shell">
         <aside className="auth-showcase">
           <div className="showcase-eyebrow">Secure Banking</div>
-          <h2>Welcome back to Bank210</h2>
+          <h2>Welcome back to Kosha Bank</h2>
           <p>Access your accounts, transfers and complete transaction history in one secure place.</p>
           <ul className="showcase-list">
             <li>

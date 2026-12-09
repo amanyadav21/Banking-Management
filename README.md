@@ -1,4 +1,4 @@
-# Banking Management System
+# Kosha Bank - Banking Management System
 
 Full-stack project: **ReactJS (frontend) + Spring Boot (backend) + MySQL (database)**
 

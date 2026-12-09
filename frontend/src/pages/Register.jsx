@@ -44,15 +44,15 @@ export default function Register() {
   return (
     <div className="auth-page auth-page-wide">
       <div className="auth-brand">
-        <div className="logo-mark auth-mark">B</div>
-        <div className="auth-name">Bank210</div>
+        <div className="logo-mark auth-mark">K</div>
+        <div className="auth-name">Kosha Bank</div>
         <p className="auth-tag">Banking Management System</p>
       </div>
 
       <div className="auth-shell">
         <aside className="auth-showcase">
           <div className="showcase-eyebrow">Start Banking</div>
-          <h2>Open your Bank210 account</h2>
+          <h2>Open your Kosha Bank account</h2>
           <p>Create your free account in a minute and manage your money with confidence.</p>
           <ul className="showcase-list">
             <li>

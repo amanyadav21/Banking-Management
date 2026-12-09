@@ -123,7 +123,7 @@ export default function Dashboard() {
       <div className="hero">
         <div className="hero-inner">
           <div className="hero-copy-block">
-            <div className="hero-eyebrow">Bank210 &bull; Secure Banking</div>
+            <div className="hero-eyebrow">Kosha Bank &bull; Secure Banking</div>
             <h1 className="hero-title">Welcome to Your Dashboard</h1>
             <p className="hero-sub">
               Manage accounts, deposits, withdrawals and transfers in one secure place.
@@ -301,7 +301,7 @@ export default function Dashboard() {
               {user?.name?.trim()?.charAt(0)?.toUpperCase() || 'U'}
             </div>
             <div>
-              <div className="profile-name">{user?.name || 'Bank210 Customer'}</div>
+              <div className="profile-name">{user?.name || 'Kosha Bank Customer'}</div>
               <div className="profile-email">{user?.email || ''}</div>
             </div>
           </div>

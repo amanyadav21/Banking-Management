@@ -58,9 +58,9 @@ export default function Landing() {
       {/* ---------- Top navigation ---------- */}
       <header className="landing-nav">
         <div className="brand-lockup">
-          <div className="logo-mark brand-mark">B</div>
+          <div className="logo-mark brand-mark">K</div>
           <div>
-            <div className="brand-name">Bank210</div>
+            <div className="brand-name">Kosha Bank</div>
             <div className="brand-sub">Banking Management</div>
           </div>
         </div>
@@ -68,7 +68,7 @@ export default function Landing() {
         <nav className="landing-links">
           <a href="#features">Features</a>
           <a href="#security">Security</a>
-          <a href="#why">Why Bank210</a>
+          <a href="#why">Why Kosha Bank</a>
         </nav>
 
         <div className="nav-cta">
@@ -84,7 +84,7 @@ export default function Landing() {
       {/* ---------- Hero ---------- */}
       <section className="landing-hero">
         <div className="hero-copy">
-          <div className="hero-eyebrow">Bank210 &bull; Secure Digital Banking</div>
+          <div className="hero-eyebrow">Kosha Bank &bull; Secure Digital Banking</div>
           <h1>
             Banking made simple, <span className="accent">secure</span> and fast.
           </h1>
@@ -118,11 +118,11 @@ export default function Landing() {
         <div className="bank-card-visual">
           <div className="bank-card">
             <div className="bc-top">
-              <span className="bc-brand">Bank210</span>
+              <span className="bc-brand">Kosha Bank</span>
               <span className="bc-type">PLATINUM</span>
             </div>
             <div className="bc-chip"></div>
-            <div className="bc-number">5242 &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 2100</div>
+            <div className="bc-number">5242 &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 2026</div>
             <div className="bc-bottom">
               <div>
                 <div className="bc-label">Card Holder</div>
@@ -253,9 +253,9 @@ export default function Landing() {
         <div className="footer-grid">
           <div>
             <div className="brand-lockup">
-              <div className="logo-mark brand-mark">B</div>
+              <div className="logo-mark brand-mark">K</div>
               <div>
-                <div className="brand-name">Bank210</div>
+                <div className="brand-name">Kosha Bank</div>
                 <div className="brand-sub">Banking Management</div>
               </div>
             </div>
@@ -270,7 +270,7 @@ export default function Landing() {
             <Link to="/register">Create Account</Link>
             <a href="#features">Features</a>
             <a href="#security">Security</a>
-            <a href="#why">Why Bank210</a>
+            <a href="#why">Why Kosha Bank</a>
           </div>
 
           <div>
@@ -282,7 +282,7 @@ export default function Landing() {
           </div>
         </div>
 
-        <div className="footer-bottom">&copy; 2026 Bank210. Banking Management System.</div>
+        <div className="footer-bottom">&copy; 2026 Kosha Bank. Banking Management System.</div>
       </footer>
     </div>
   );
