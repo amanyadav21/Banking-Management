@@ -2,6 +2,10 @@
 
 **Kosha Bank** is a full-stack banking project: **ReactJS (frontend) + Spring Boot (backend) + MySQL (database)**
 
+**Live demo:** https://koshabank.vercel.app/ &nbsp;|&nbsp; **API:** https://koshabank.up.railway.app/api
+
+Demo login: `demo@banking.local` / `Demo@12345`
+
 Deploy plan (fix):
 - **Frontend (ReactJS) → Vercel**
 - **Backend (Spring Boot) → Railway**

@@ -8,9 +8,21 @@ import axios from 'axios';
  * - Har request se pehle interceptor token ko header me laga deta hai:
  *   Authorization: Bearer <token>
  * - Token expire ho gaya (401) to interceptor token hata ke /login pe bhej deta hai.
+ *
+ * API address:
+ * - Laptop par VITE_API_URL (http://localhost:8081/api) use hota hai.
+ * - Deployed site par naya Railway backend use hota hai. Ye fallback isliye hai
+ *   taaki Vercel me purana env value reh jaye to bhi live site chalti rahe.
  */
+const DEPLOYED_API_URL = 'https://koshabank.up.railway.app/api';
+const isDeployed =
+  typeof window !== 'undefined' &&
+  !['localhost', '127.0.0.1'].includes(window.location.hostname);
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8081/api',
+  baseURL: isDeployed
+    ? DEPLOYED_API_URL
+    : import.meta.env.VITE_API_URL || 'http://localhost:8081/api',
 });
 
 // Request interceptor: token hai to har request me header laga do
