@@ -1,6 +1,6 @@
 # Kosha Bank - Banking Management System
 
-Full-stack project: **ReactJS (frontend) + Spring Boot (backend) + MySQL (database)**
+**Kosha Bank** is a full-stack banking project: **ReactJS (frontend) + Spring Boot (backend) + MySQL (database)**
 
 Deploy plan (fix):
 - **Frontend (ReactJS) → Vercel**

@@ -6,7 +6,7 @@ Folder: `Desktop\Banking Management\INTERVIEW-NOTES.md`
 
 ## 1. Project 2 minute me kaise samjhana hai (angrezi me bolna)
 
-> "Sir, this is a Banking Management System. The frontend is built in ReactJS and deployed on Vercel. The backend is built in Spring Boot REST API and deployed on Railway, with MySQL database also on Railway as a separate service. I followed a layered architecture — Controller, Service, and Repository layers. Users can create accounts, deposit and withdraw money, transfer funds between accounts, and view transaction history. For transfer I used `@Transactional`, so money movement is all-or-nothing."
+> "Sir, this is Kosha Bank, a Banking Management System. The frontend is built in ReactJS and deployed on Vercel. The backend is built in Spring Boot REST API and deployed on Railway, with MySQL database also on Railway as a separate service. I followed a layered architecture — Controller, Service, and Repository layers. Users can create accounts, deposit and withdraw money, transfer funds between accounts, and view transaction history. For transfer I used `@Transactional`, so money movement is all-or-nothing."
 
 Iske baad demo dikhao — neeche step 7 me order diya hai.
 
