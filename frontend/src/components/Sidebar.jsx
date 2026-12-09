@@ -1,4 +1,5 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
+import { getCurrentUser, logoutUser } from '../services/api.js';
 
 const links = [
   { to: '/', label: 'Dashboard', end: true },
@@ -9,6 +10,14 @@ const links = [
 ];
 
 export default function Sidebar() {
+  const navigate = useNavigate();
+  const user = getCurrentUser();
+
+  const handleLogout = () => {
+    logoutUser();
+    navigate('/login');
+  };
+
   return (
     <aside className="sidebar">
       <div className="logo-box">
@@ -31,6 +40,16 @@ export default function Sidebar() {
           </NavLink>
         ))}
       </nav>
+
+      {user && (
+        <div className="sidebar-note" style={{ marginTop: 0, borderTop: 'none', paddingTop: 0 }}>
+          <div style={{ color: '#fff', fontWeight: 600, fontSize: 13 }}>{user.name}</div>
+          <div style={{ marginBottom: 10 }}>{user.email}</div>
+          <button className="btn btn-secondary" style={{ width: '100%' }} onClick={handleLogout}>
+            Logout
+          </button>
+        </div>
+      )}
 
       <div className="sidebar-note">
         Frontend: ReactJS<br />

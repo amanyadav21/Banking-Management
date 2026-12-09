@@ -7,6 +7,16 @@
 CREATE DATABASE IF NOT EXISTS banking_db;
 USE banking_db;
 
+-- Table 0: users (register/login ke liye, password BCrypt hash me)
+CREATE TABLE IF NOT EXISTS users (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    password_hash VARCHAR(100) NOT NULL,
+    role VARCHAR(20) NOT NULL DEFAULT 'USER',
+    created_at DATETIME
+);
+
 -- Table 1: accounts
 CREATE TABLE IF NOT EXISTS accounts (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,

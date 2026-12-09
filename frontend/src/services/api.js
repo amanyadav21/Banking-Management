@@ -2,16 +2,76 @@ import axios from 'axios';
 
 /**
  * Saari API calls ek hi jagah.
- * Interview tip:
- * - Laptop par backend ka address http://localhost:8081/api hai
- *   (8081 isliye kyunki is laptop par 8080 pehle se ek Tomcat service use karti hai).
- * - Vercel deploy ke baad ye .env file wale VITE_API_URL se aayega
- *   (Railway wala backend link). Code me kahin aur address nahi likha hai.
+ *
+ * JWT wala hisab:
+ * - Login/Register ke baad backend token deta hai, yahan localStorage me save hota hai.
+ * - Har request se pehle interceptor token ko header me laga deta hai:
+ *   Authorization: Bearer <token>
+ * - Token expire ho gaya (401) to interceptor token hata ke /login pe bhej deta hai.
  */
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8081/api',
 });
 
+// Request interceptor: token hai to har request me header laga do
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem('authToken');
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
+// Response interceptor: 401 aaya matlab token expire/galat -> login pe bhejo
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response?.status === 401) {
+      localStorage.removeItem('authToken');
+      localStorage.removeItem('authUser');
+      if (!window.location.pathname.startsWith('/login')) {
+        window.location.href = '/login';
+      }
+    }
+    return Promise.reject(error);
+  }
+);
+
+// ---------- Auth ----------
+export const registerUser = (data) => api.post('/auth/register', data);
+export const loginUser = (data) => api.post('/auth/login', data);
+
+export function saveAuthSession(authData) {
+  localStorage.setItem('authToken', authData.token);
+  localStorage.setItem(
+    'authUser',
+    JSON.stringify({
+      id: authData.id,
+      name: authData.name,
+      email: authData.email,
+      role: authData.role,
+    })
+  );
+}
+
+export function getCurrentUser() {
+  try {
+    return JSON.parse(localStorage.getItem('authUser'));
+  } catch {
+    return null;
+  }
+}
+
+export function isLoggedIn() {
+  return !!localStorage.getItem('authToken');
+}
+
+export function logoutUser() {
+  localStorage.removeItem('authToken');
+  localStorage.removeItem('authUser');
+}
+
+// ---------- Banking ----------
 export const getDashboardStats = () => api.get('/dashboard/stats');
 export const createAccount = (data) => api.post('/accounts', data);
 export const getAllAccounts = () => api.get('/accounts');

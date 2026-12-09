@@ -28,7 +28,7 @@ Backend (`com.codeupto.banking`) me:
 | `mapper` | Entity ko response DTO me badalna. |
 | `exception` | GlobalExceptionHandler — saari galti ek jagah se saaf message me. |
 | `config` | WebConfig — CORS (React ko backend call karne ki permission). |
-| `security` | SecurityConfig — abhi demo mode me sab API open, production me yahi JWT lagega. |
+| `security` | SecurityConfig + JwtService + JwtAuthenticationFilter — register/login pe JWT token milta hai, bina token banking API band (401). |
 | `util` | AccountNumberGenerator — naya account number banata hai. |
 
 Frontend (`src`) me:
@@ -92,8 +92,10 @@ Table banane se lekar query tak ka kaam. `application.properties` me `ddl-auto=u
 **Validation kahan hai?**
 Backend me DTO par (@NotBlank, @Email, phone par 10-digit @Pattern). Galat data andar ghus hi nahi sakta. Frontend me bhi basic required check hai.
 
-**Login/security kyun nahi hai?**
-Abhi demo mode hai isliye sab API open rakhi hain taaki demo turant chale. Security folder me SecurityConfig ready hai — production me wahi JWT token lagega, password BCrypt se hash hoga. Ye project ka next step hai.
+**Login/security kaise hai? (JWT)**
+Register (`POST /api/auth/register`) pe user `users` table me banta hai, password plain nahi — BCrypt hash save hota hai. Login (`POST /api/auth/login`) pe sahi email+password ho to JWT token milta hai (24 ghante valid). Frontend token ko localStorage me rakhta hai aur har request me `Authorization: Bearer <token>` bhejta hai. Backend ka JwtAuthenticationFilter har request pe token verify karta hai — bina token ya galat token pe banking API 401 deti hai. Sirf `/api/auth/**` aur `/api/health` public hain. Secret key Railway pe `JWT_SECRET` env variable me hai, code me hardcode nahi.
+
+Demo login: email `demo@banking.local`, password `Demo@12345` (live site pe pehle se bana hai), ya Register page se naya bana lo.
 
 **H2 dev profile kya hai?**
 Asli database MySQL hai, uski setting application.properties me hai. `dev` profile sirf quick demo ke liye hai jisme database memory me banta hai — MySQL install na ho tab bhi demo chal jaye. Code dono jagah same chalta hai.
@@ -111,6 +113,7 @@ Mere laptop par 8080 pehle se ek Tomcat service use karti hai, isliye local defa
 
 ## 7. Demo ka order (interview me bilkul is order me dikhana)
 
+0. **Register/Login** — pehle bina login ke Dashboard khol ke dikhao, wo seedha Login page pe bhej dega. Phir `demo@banking.local` / `Demo@12345` se login karo (ya Register se naya banao). Sidebar me apna naam/email aur Logout dikhega.
 1. **Dashboard** kholo — total customers aur balance dikhao.
 2. **Create Account** — naam, email, phone (10 digit), SAVING, initial deposit 5000. Account number note karo.
 3. Dusra account banao (dusra email, 1000 deposit).
@@ -123,7 +126,8 @@ Mere laptop par 8080 pehle se ek Tomcat service use karti hai, isliye local defa
 
 ## 8. Future me kya add karoge (jab poochhe tab bolna)
 
-- JWT based login aur Spring Security se proper auth
+- Bank accounts ko logged-in user se link karke ownership check (abhi koi bhi logged-in user kisi account ki details dekh sakta hai)
+- Refresh token aur password reset flow
 - Accounts list me pagination
 - Loan module (apply, approve, EMI)
 - JUnit + Mockito se unit testing
