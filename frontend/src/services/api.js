@@ -19,10 +19,16 @@ const isDeployed =
   typeof window !== 'undefined' &&
   !['localhost', '127.0.0.1'].includes(window.location.hostname);
 
+// Vercel me purana bank210backend link baked ho to naya backend use karo,
+// warna jo VITE_API_URL set hai wahi chalta rahega.
+const configuredApiUrl = import.meta.env.VITE_API_URL;
+const hasStaleApiUrl = configuredApiUrl?.includes('bank210backend');
+
 const api = axios.create({
-  baseURL: isDeployed
-    ? DEPLOYED_API_URL
-    : import.meta.env.VITE_API_URL || 'http://localhost:8081/api',
+  baseURL:
+    isDeployed && (!configuredApiUrl || hasStaleApiUrl)
+      ? DEPLOYED_API_URL
+      : configuredApiUrl || 'http://localhost:8081/api',
 });
 
 // Request interceptor: token hai to har request me header laga do

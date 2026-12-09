@@ -2,6 +2,10 @@
 
 Folder: `Desktop\Banking Management\INTERVIEW-NOTES.md`
 
+**Live demo:** https://koshabank.vercel.app/ &nbsp;|&nbsp; **API:** https://koshabank.up.railway.app/api
+
+Demo login: `demo@banking.local` / `Demo@12345`
+
 ---
 
 ## 1. Project 2 minute me kaise samjhana hai (angrezi me bolna)

@@ -150,9 +150,9 @@ Browser me kholo: **http://localhost:5173**
    - `DB_NAME` = `${{MySQL.MYSQLDATABASE}}`
    - `DB_USERNAME` = `${{MySQL.MYSQLUSER}}`
    - `DB_PASSWORD` = `${{MySQL.MYSQLPASSWORD}}`
-   - `FRONTEND_URL` = tumhara Vercel link (jaise `https://banking-management.vercel.app`) — pehle frontend deploy karke link le lena, ya pehle `*`... nahi, sahi link hi daalna, CORS isi se khulta hai.
+   - `FRONTEND_URL` = tumhara Vercel link (jaise `https://koshabank.vercel.app`) — pehle frontend deploy karke link le lena, ya pehle `*`... nahi, sahi link hi daalna, CORS isi se khulta hai. Ek se zyada link ho to comma se alag karo (code `split(",")` karta hai).
    - `PORT` Railway khud de deta hai, set karne ki zaroorat nahi (code me `${PORT:8081}` hai — laptop par 8081, Railway par jo PORT milega wahi chalega).
-5. Railway backend ko ek public domain dega, jaise `https://banking-production.up.railway.app`. Ye `/api` ke saath tumhara API address hai.
+5. Railway backend ko ek public domain dega, jaise `https://koshabank.up.railway.app`. Ye `/api` ke saath tumhara API address hai.
 
 Note: Railway demo ke liye free credit deta hai. Interview/demo ke liye kaafi hai.
 
@@ -162,7 +162,7 @@ Note: Railway demo ke liye free credit deta hai. Interview/demo ke liye kaafi ha
 2. **Add New Project** → GitHub repo select karo → Root Directory me `frontend` folder select karo.
 3. Environment Variable me set karo:
    - `VITE_API_URL` = `https://tumhara-railway-backend-link/api`
-4. Deploy. Tumhara link milega: `https://banking-management.vercel.app`
+4. Deploy. Tumhara link milega: `https://koshabank.vercel.app`
 5. Ab wapas Railway me `FRONTEND_URL` me ye Vercel link set kar do (1 aur 4 ka order ulta ho jaye to pehle placeholder link, phir sahi wala daal dena).
 
 ---
