@@ -100,6 +100,48 @@ export function LockIcon({ className }) {
   );
 }
 
+export function HomeIcon({ className }) {
+  return (
+    <svg {...baseProps(className)}>
+      <path d="m3.5 10.5 8.5-7 8.5 7" />
+      <path d="M5.5 9.5v10a1 1 0 0 0 1 1H10v-6h4v6h3.5a1 1 0 0 0 1-1v-10" />
+    </svg>
+  );
+}
+
+export function PlusIcon({ className }) {
+  return (
+    <svg {...baseProps(className)}>
+      <path d="M12 5v14M5 12h14" />
+    </svg>
+  );
+}
+
+export function SearchIcon({ className }) {
+  return (
+    <svg {...baseProps(className)}>
+      <circle cx="11" cy="11" r="6.5" />
+      <path d="m16 16 4.5 4.5" />
+    </svg>
+  );
+}
+
+export function MenuIcon({ className }) {
+  return (
+    <svg {...baseProps(className)}>
+      <path d="M4 7h16M4 12h16M4 17h16" />
+    </svg>
+  );
+}
+
+export function CloseIcon({ className }) {
+  return (
+    <svg {...baseProps(className)}>
+      <path d="m6 6 12 12M18 6 6 18" />
+    </svg>
+  );
+}
+
 export function CheckIcon({ className }) {
   return (
     <svg {...baseProps(className)}>
