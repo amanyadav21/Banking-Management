@@ -130,6 +130,13 @@ Browser me kholo: **http://localhost:5173**
 
 ### Backend + Database → Railway (dono ek saath possible hai)
 
+**Taiyari ho chuki hai (2026-12-09):**
+- Railway CLI laptop pe install hai (`railway --version` se check karo).
+- `backend/Procfile` aur `backend/railway.toml` laga diye hain — jar build karke test bhi kiya, naam sahi hai: `banking-management-0.0.1-SNAPSHOT.jar`.
+- Pura project Git me commit hai (54 files). `node_modules`, `target`, `.env` ignore hain, GitHub pe push karne se pehle ek baar `git status` dekh lena.
+- Bas ek cheez baki hai: `railway login` (browser me apne account se authorize karna). Uske baad CLI se MySQL service + backend deploy ho jayega.
+- Frontend ka Vercel link milte hi Railway backend me `FRONTEND_URL` variable me wo link daalna hai (CORS ke liye).
+
 1. [railway.com](https://railway.com) par account banao (GitHub se login easy hai).
 2. **New Project → Add MySQL database** (pehle database service banao).
 3. Phir **New Service → Deploy from GitHub repo** → apna repo select karo → root directory me `backend` folder select karo. Railway `pom.xml` dekh ke khud build kar lega.
